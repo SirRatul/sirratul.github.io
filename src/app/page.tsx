@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import HashScroll from './components/Home/HashScroll';
 import Hero from './components/Home/Hero';
@@ -51,6 +52,8 @@ const Contact = dynamic(() => import('./components/Home/Contact'), {
     </div>
   ),
 });
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default function Home() {
   return (

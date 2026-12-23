@@ -85,7 +85,7 @@ export default function ProjectDetailPage({ project }: Props) {
             fill
             className='object-cover'
             sizes='(max-width: 768px) 100vw, 48rem'
-            priority
+            preload
           />
         </div>
 

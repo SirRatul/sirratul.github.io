@@ -39,6 +39,8 @@ export interface Project {
   githubLink: string;
   demoLink: string;
   image: string;
+  /** `image` is about 1200px wide, so it can also be used for link previews. */
+  hasLargeImage?: boolean;
   featured?: boolean;
   category?: string;
   role?: string; // e.g., "Frontend Lead", "Full-Stack Developer", "Shopify Developer"

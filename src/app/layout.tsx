@@ -7,6 +7,7 @@ import ClarityLoader from './components/ClarityLoader';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import SignatureGradientLine from './components/SignatureGradientLine';
+import { DEFAULT_SOCIAL_IMAGE, SITE_URL } from '@/utils/metadata';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -18,9 +19,9 @@ const descriptionText =
   'Samsul Islam - Senior Frontend Developer with 4+ years of experience specializing in React, Next.js, TypeScript, and Shopify development. Building high-performance, scalable web applications with modern UI/UX practices.';
 const titleText = 'Samsul Islam | Senior Frontend Developer | React & Next.js Specialist';
 
-// Pages override `title` / `description`; everything else is inherited.
+// Defaults for pages without their own metadata. Other pages use `pageMetadata()`.
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sirratul.github.io'),
+  metadataBase: new URL(SITE_URL),
   title: titleText,
   description: descriptionText,
   icons: {
@@ -37,14 +38,14 @@ export const metadata: Metadata = {
     url: '/',
     title: titleText,
     description: descriptionText,
-    images: ['/meta.webp'],
+    images: [DEFAULT_SOCIAL_IMAGE],
     siteName: 'sirratul.github.io',
   },
   twitter: {
     card: 'summary_large_image',
     title: titleText,
     description: descriptionText,
-    images: ['/meta.webp'],
+    images: [DEFAULT_SOCIAL_IMAGE],
   },
 };
 
@@ -61,8 +62,6 @@ export default function RootLayout({
     <html lang='en' className='scroll-smooth' suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        {/* LCP (home hero): start fetch before CSS/layout paint — helps GTmetrix/Lighthouse chain */}
-        <link rel='preload' href='/profile.webp' as='image' type='image/webp' />
       </head>
       <body
         className={`bg-white scroll-smooth transition-colors dark:bg-gray-900 dark:text-white ${inter.className}`}

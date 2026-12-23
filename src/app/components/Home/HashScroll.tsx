@@ -5,13 +5,11 @@ import { useEffect } from 'react';
 export default function HashScroll() {
   useEffect(() => {
     const scrollToHash = () => {
-      const hash = window.location.hash;
-      if (!hash) return;
+      // Look up by id, not querySelector: hashes like "#123" or "#_=_" are invalid selectors and throw
+      const id = window.location.hash.slice(1);
+      if (!id) return;
 
-      const el = document.querySelector(hash);
-      if (el) {
-        el.scrollIntoView({ behavior: 'instant' });
-      }
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
     };
 
     scrollToHash();

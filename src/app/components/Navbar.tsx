@@ -162,7 +162,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Menu */}
-          <div className='hidden md:flex items-center space-x-8'>
+          <div className='hidden lg:flex items-center space-x-8'>
             {menuItems.map((item) => (
               <Link key={item.href} href={item.href} className={desktopLinkClass(item.href)}>
                 {item.label}
@@ -186,7 +186,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Button */}
           <motion.button
-            className='md:hidden p-2 rounded-lg hover:bg-gray-100/80 dark:hover:bg-white/10 transition-colors'
+            className='lg:hidden p-2 rounded-lg hover:bg-gray-100/80 dark:hover:bg-white/10 transition-colors'
             onClick={toggleMobileMenu}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -204,7 +204,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className='md:hidden overflow-hidden'
+              className='lg:hidden overflow-hidden'
             >
               <div className='py-3 pb-5 space-y-0.5 border-t border-gray-200/60 dark:border-white/10'>
                 {menuItems.map((item, index) => (

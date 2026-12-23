@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getProjectBySlug, getAllProjectSlugs } from '@/contents/projects';
+import { pageMetadata } from '@/utils/metadata';
 import ProjectDetailPage from '@/app/components/Project/ProjectDetailPage';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,14 +24,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const raw = project.summary ?? project.description;
   const description = raw.length > 155 ? `${raw.slice(0, 152)}…` : raw;
-  return {
+  return pageMetadata({
     title: `${project.title} | Samsul Islam`,
     description,
-    openGraph: {
-      title: project.title,
-      description: raw.slice(0, 200),
-    },
-  };
+    path: `/projects/${slug}`,
+    image: project.hasLargeImage ? project.image : undefined,
+  });
 }
 
 export default async function ProjectCaseStudyPage({ params }: Props) {
