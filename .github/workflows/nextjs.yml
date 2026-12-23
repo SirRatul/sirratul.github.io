@@ -32,7 +32,7 @@ jobs:
     steps:
       # Step 1: Checkout the repository
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Step 2: Detect package manager (npm or yarn)
       - name: Detect package manager
@@ -55,20 +55,20 @@ jobs:
 
       # Step 3: Set up Node.js environment (with caching)
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24' # Specify Node.js version
           cache: ${{ steps.detect-package-manager.outputs.manager }} # Use caching based on package manager
 
       # Step 4: Set up GitHub Pages configuration (Next.js static site generator)
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         with:
           static_site_generator: next
 
       # Step 5: Restore cache to speed up installation
       - name: Restore cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .next/cache
@@ -97,7 +97,7 @@ jobs:
 
       # Step 9: Upload the build artifact to be deployed on GitHub Pages
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./out # Upload the build output for deployment
 
@@ -112,4 +112,4 @@ jobs:
       # Step 10: Deploy to GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
