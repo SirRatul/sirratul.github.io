@@ -57,7 +57,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20' # Specify Node.js version
+          node-version: '24' # Specify Node.js version
           cache: ${{ steps.detect-package-manager.outputs.manager }} # Use caching based on package manager
 
       # Step 4: Set up GitHub Pages configuration (Next.js static site generator)
