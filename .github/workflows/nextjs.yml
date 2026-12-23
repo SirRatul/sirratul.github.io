@@ -63,8 +63,6 @@ jobs:
       # Step 4: Set up GitHub Pages configuration (Next.js static site generator)
       - name: Setup Pages
         uses: actions/configure-pages@v6
-        with:
-          static_site_generator: next
 
       # Step 5: Restore cache to speed up installation
       - name: Restore cache
